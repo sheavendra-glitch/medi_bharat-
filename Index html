@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>MEDI BHARAT - Medicine Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b4d}
+header{background:#102a43;color:white;padding:22px;text-align:center}
+header h1{margin:0;color:#35d3c5}
+nav{display:flex;overflow:auto;background:#1769aa}
+nav button{padding:14px;border:0;background:transparent;color:white;white-space:nowrap}
+nav button:hover{background:#102a43}
+main{max-width:950px;margin:auto;padding:15px}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd5df;border-radius:8px;font-size:16px}
+button.action{background:#0c9e94;color:white;border:0;padding:12px 18px;border-radius:8px}
+.ad{padding:20px;text-align:center;border:1px dashed #999;background:white;color:#777;margin:15px 0}
+.item{padding:12px 0;border-bottom:1px solid #ddd}
+h2{color:#1769aa}
+.small{font-size:13px;color:#64748b}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚕ MEDI BHARAT</h1>
+<p>Medicine • Disease • Medical Tests</p>
+<p>दवाइयों और मेडिकल जाँच की जानकारी</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('medicines')">Medicines</button>
+<button onclick="show('tests')">Medical Tests</button>
+<button onclick="show('comments')">Comments</button>
+<button onclick="show('about')">About</button>
+</nav>
+
+<main>
+
+<section id="home">
+<div class="card">
+<h2>Welcome to MEDI BHARAT</h2>
+<p>दवाइयों, बीमारियों और मेडिकल जाँच की जानकारी एक जगह।</p>
+<input id="search" placeholder="दवा / बीमारी / जाँच खोजें">
+<button class="action" onclick="searchData()">Search</button>
+<div id="results"></div>
+</div>
+
+<div class="ad">ADVERTISEMENT SPACE 1</div>
+
+<div class="card">
+<h2>हमारी सुविधाएँ</h2>
+<p>💊 A to Z Medicine Information</p>
+<p>🩺 Disease Information</p>
+<p>🧪 Medical Tests Guide</p>
+<p>💬 User Comments</p>
+<p>📢 Advertisement</p>
+</div>
+</section>
+
+<section id="medicines" class="hidden">
+<h2>A to Z Medicines</h2>
+<div id="medicineList"></div>
+</section>
+
+<section id="tests" class="hidden">
+<h2>Medical Tests Guide</h2>
+<div id="testList"></div>
+</section>
+
+<section id="comments" class="hidden">
+<div class="card">
+<h2>Comment / सवाल भेजें</h2>
+<input id="username" placeholder="आपका नाम">
+<textarea id="message" placeholder="अपना सवाल लिखें"></textarea>
+<button class="action" onclick="sendComment()">Submit</button>
+<p id="status"></p>
+</div>
+<div class="card">
+<h3>Admin Verification</h3>
+<p>Comments को सार्वजनिक करने से पहले सर्वर आधारित Admin Approval आवश्यक होगा।</p>
+<p class="small">इस शुरुआती संस्करण में संदेश केवल इसी डिवाइस में Pending सेव होते हैं।</p>
+</div>
+</section>
+
+<section id="about" class="hidden">
+<div class="card">
+<h2>About MEDI BHARAT</h2>
+<p>MEDI BHARAT एक Medicine and Medical Information Platform है।</p>
+<p>हमारा उद्देश्य सामान्य स्वास्थ्य संबंधी जानकारी सरल भाषा में उपलब्ध कराना है।</p>
+</div>
+</section>
+
+<div class="ad">ADVERTISEMENT SPACE 2</div>
+
+<div class="card">
+<strong>Medical Disclaimer</strong>
+<p class="small">
+यह वेबसाइट केवल शैक्षिक जानकारी के लिए है।
+यह डॉक्टर की सलाह, निदान या इलाज का विकल्प नहीं है।
+दवा का उपयोग डॉक्टर की सलाह से करें।
+</p>
+</div>
+
+</main>
+
+<script>
+const medicines=[
+["Paracetamol","बुखार और दर्द में उपयोग","अधिक मात्रा लिवर को नुकसान पहुँचा सकती है।"],
+["Cetirizine","एलर्जी और छींक में उपयोग","नींद आ सकती है।"],
+["ORS","दस्त और उल्टी में पानी व लवण की पूर्ति","पैकेट पर लिखे निर्देशों के अनुसार घोलें।"],
+["Omeprazole","एसिडिटी से जुड़ी कुछ समस्याओं में","लंबे समय तक स्वयं इस्तेमाल न करें।"],
+["Amoxicillin","कुछ बैक्टीरियल संक्रमणों में","केवल डॉक्टर के प्रिस्क्रिप्शन पर।"]
+];
+
+const tests=[
+["CBC","खून की कोशिकाओं और हीमोग्लोबिन की जाँच"],
+["Blood Sugar","रक्त में ग्लूकोज की जाँच"],
+["LFT","लिवर फंक्शन की जाँच"],
+["KFT","किडनी फंक्शन की जाँच"],
+["Lipid Profile","कोलेस्ट्रॉल और ट्राइग्लिसराइड की जाँच"],
+["Thyroid Profile","थायरॉइड हार्मोन की जाँच"],
+["Urine Routine","पेशाब की सामान्य जाँच"]
+];
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function render(){
+document.getElementById("medicineList").innerHTML=
+medicines.map(m=>`
+<div class="card item">
+<h3>${m[0]}</h3>
+<p>${m[1]}</p>
+<p class="small">सावधानी: ${m[2]}</p>
+</div>`).join("");
+
+document.getElementById("testList").innerHTML=
+tests.map(t=>`
+<div class="card item">
+<h3>${t[0]}</h3>
+<p>${t[1]}</p>
+</div>`).join("");
+}
+
+function searchData(){
+let q=document.getElementById("search").value.toLowerCase().trim();
+let found=[
+...medicines.filter(m=>m.join(" ").toLowerCase().includes(q)).map(m=>m[0]+" — "+m[1]),
+...tests.filter(t=>t.join(" ").toLowerCase().includes(q)).map(t=>t[0]+" — "+t[1])
+];
+document.getElementById("results").innerHTML=
+q ? (found.length?found.map(x=>`<p>${x}</p>`).join(""):"कोई जानकारी नहीं मिली।") : "कुछ लिखकर खोजें।";
+}
+
+function sendComment(){
+let name=document.getElementById("username").value.trim();
+let msg=document.getElementById("message").value.trim();
+if(!name||!msg){alert("नाम और संदेश लिखें");return;}
+let arr=JSON.parse(localStorage.getItem("mediPending")||"[]");
+arr.push({name:name,message:msg,status:"pending",date:new Date().toISOString()});
+localStorage.setItem("mediPending",JSON.stringify(arr));
+document.getElementById("status").innerText="आपका संदेश Pending में सेव हुआ है।";
+document.getElementById("username").value="";
+document.getElementById("message").value="";
+}
+
+render();
+</script>
+</body>
+</html>
